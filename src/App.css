@@ -5,6 +5,9 @@
 .app-layout {
   min-height: 100vh;
   display: flex;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 .app-main {
@@ -14,6 +17,7 @@
   transition: margin-left var(--transition-base);
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .app-main.sidebar-collapsed {
