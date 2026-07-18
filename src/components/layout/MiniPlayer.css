@@ -1,0 +1,217 @@
+.mini-player {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--player-height);
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-default);
+  z-index: var(--z-player);
+  display: flex;
+  flex-direction: column;
+}
+
+.mini-player-progress-bar {
+  position: relative;
+  width: 100%;
+  height: 3px;
+  background: var(--bg-tertiary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.mini-player-progress-fill {
+  height: 100%;
+  background: var(--gradient-primary);
+  border-radius: 0 var(--radius-full) var(--radius-full) 0;
+  transition: width 0.3s linear;
+  pointer-events: none;
+}
+
+.mini-player-progress-input {
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 100%;
+  height: 12px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.mini-player-progress-bar:hover .mini-player-progress-input {
+  opacity: 1;
+}
+
+.mini-player-progress-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--primary-500);
+  box-shadow: var(--shadow-glow);
+}
+
+.mini-player-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-4);
+  gap: var(--space-4);
+}
+
+.mini-player-track {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.mini-player-cover {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-md);
+}
+
+.mini-player-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mini-player-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.mini-player-title {
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--text-primary);
+}
+
+.mini-player-artist {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.mini-player-like {
+  color: var(--text-tertiary);
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+  padding: var(--space-2);
+  border-radius: var(--radius-full);
+}
+
+.mini-player-like:hover {
+  color: var(--accent-pink);
+  background: rgba(236, 72, 153, 0.1);
+}
+
+.mini-player-like.liked {
+  color: var(--accent-pink);
+}
+
+.mini-player-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.mini-ctrl-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.mini-ctrl-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+.mini-ctrl-btn.play-btn {
+  width: 44px;
+  height: 44px;
+  background: var(--primary-600);
+  color: white;
+}
+
+.mini-ctrl-btn.play-btn:hover {
+  background: var(--primary-500);
+  transform: scale(1.05);
+  box-shadow: var(--shadow-glow);
+}
+
+.mini-player-extra {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+.mini-player-time {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mini-volume-control {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.mini-volume-slider {
+  width: 80px;
+  height: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-full);
+  outline: none;
+  cursor: pointer;
+}
+
+.mini-volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--primary-500);
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .mini-player {
+    height: 72px;
+  }
+
+  .mini-player-cover {
+    width: 44px;
+    height: 44px;
+  }
+
+  .mini-player-controls {
+    gap: 0;
+  }
+
+  .mini-ctrl-btn.play-btn {
+    width: 38px;
+    height: 38px;
+  }
+}
